@@ -380,8 +380,8 @@ const services = [
 document.getElementById('svcs').innerHTML = services.map(([k,t,d,b,c], i) =>
  '<article class="svc">' + (b ? '<span class="badge ' + c + '">' + b + '</span>' : '') +
  '<div class="art">' + (window.SCENES ? SCENES[k] : svg(k)) + '</div><div class="bd"><h3>' + t + '</h3><p>' + d + '</p>' +
- '<a class="more" href="' + slugs[i] + '-jeddah.html">تفاصيل الخدمة ←</a></div></article>').join('');
-document.getElementById('fSvcs').innerHTML = services.map((s, i) => '<li><a href="' + slugs[i] + '-jeddah.html">' + s[1] + '</a></li>').join('');
+ '<a class="more" href="' + slugs[i] + '-jeddah">تفاصيل الخدمة ←</a></div></article>').join('');
+document.getElementById('fSvcs').innerHTML = services.map((s, i) => '<li><a href="' + slugs[i] + '-jeddah">' + s[1] + '</a></li>').join('');
 
 const feats = [['ac','معدات حديثة','بخار وضغط وشفط'],['sofa','فريق مدرب','محترف وأمين'],['villa','أسعار واضحة','بدون مفاجآت'],['apt','ضمان الجودة','أو نعيد العمل']];
 document.getElementById('feats').innerHTML = feats.map(([k,b,s]) => '<div class="feat"><i>' + svg(k) + '</i><div><b>' + b + '</b><span>' + s + '</span></div></div>').join('');
@@ -409,7 +409,7 @@ document.querySelectorAll('.cmp input').forEach(r => r.addEventListener('input',
 const jeddah = ['الروضة','الزهراء','الصفا','الحمراء','البوادي','الفيصلية','النزهة','السلامة','الأندلس','المروة','الشاطئ','أبحر','الربوة','الرحمانية','النعيم','العزيزية'];
 const makkah = ['العزيزية','الزاهر','العوالي','النوارية','الشوقية','الهجرة','المعابدة','أجياد','الششة','الرصيفة','وادي جليل','التنعيم'];
 document.getElementById('areaList').innerHTML = [['جدة', jeddah, 'jeddah', 'بجدة'], ['مكة المكرمة', makkah, 'makkah', 'بمكة']].map(([c, l, ck, inC]) =>
- '<div class="area"><h3>شركة تنظيف ' + inC + '</h3><div class="chips">' + l.map(n => '<span>' + n + '</span>').join('') + '</div><h3 style="margin-top:22px;font-size:17px">خدماتنا ' + inC + '</h3><div class="chips">' + services.map((s, i) => '<a style="background:var(--soft);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px;color:var(--blue2)" href="' + slugs[i] + '-' + ck + '.html">' + s[1] + ' ' + inC + '</a>').join('') + '</div></div>').join('');
+ '<div class="area"><h3>شركة تنظيف ' + inC + '</h3><div class="chips">' + l.map(n => '<span>' + n + '</span>').join('') + '</div><h3 style="margin-top:22px;font-size:17px">خدماتنا ' + inC + '</h3><div class="chips">' + services.map((s, i) => '<a style="background:var(--soft);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px;color:var(--blue2)" href="' + slugs[i] + '-' + ck + '">' + s[1] + ' ' + inC + '</a>').join('') + '</div></div>').join('');
 
 const sel = (el, opts, ph) => el.innerHTML = '<option value="">' + ph + '</option>' + opts;
 sel(document.getElementById('fSvc'), services.map(s => '<option>' + s[1] + '</option>').join(''), 'اختر الخدمة');
