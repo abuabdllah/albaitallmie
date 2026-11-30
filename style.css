@@ -68,7 +68,7 @@ nav{display:flex;gap:22px;margin-inline-start:auto;font-weight:500}nav a:hover{c
 .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;position:relative}
 .svc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(21,70,168,.14)}
 .svc .art{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--aqua) 18%,var(--soft)),var(--soft));display:grid;place-items:center;color:var(--blue2)}
-.svc .art svg{width:100%;height:100%;transition:transform .4s}.svc:hover .art svg{transform:scale(1.04)}
+.svc .art img,.svc .art svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.svc:hover .art img{transform:scale(1.05)}
 .svc .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .svc p{color:var(--mute);font-size:15px;flex:1}
 .svc a.more{color:var(--coral);font-weight:600;display:inline-flex;min-height:44px;align-items:center}
@@ -168,6 +168,7 @@ footer h3{color:#e8c97a!important}footer .logo{color:#fff}
 .float .f2{background:#0b2a66;border:2px solid var(--gold)}
 .crumb{font-size:14px;color:#c9d8ff;margin-bottom:14px}.crumb a{text-decoration:underline}
 .sh .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sh .art img{width:100%;height:100%;object-fit:cover;display:block}
 .sh .art{aspect-ratio:16/10;max-width:540px;width:100%;margin:auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);border:4px solid rgba(255,255,255,.18)}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}

@@ -104,3 +104,15 @@ bird: wrap('تركيب طارد الحمام', `<defs><linearGradient id="biw" x
   ${sp(350, 60, 18, '#17b3c6')}${sp(160, 40, 16, '#c8a24c', .9)}${sp(320, 200, 16, '#fff', 1.6)}`),
 };
 })();
+window.PHOTOS = {
+ ac: ['photo-1792799888905-8696bd32a11a', 'فني يغسل وحدة مكيف خارجية'],
+ sofa: ['photo-1686178827149-6d55c72d81df', 'تنظيف كنب ومجالس بالشفط'],
+ rug: ['photo-1781637590564-01c65dbf2039', 'عامل ينظف موكيت بالمكنسة'],
+ apt: ['photo-1758273238415-01ec03d9ef27', 'تنظيف أرضيات شقة'],
+ villa: ['photo-1745761320791-5ae142edee8c', 'فيلا نظيفة بين النخيل'],
+ mosque: ['photo-1590190924082-30c948798ce3', 'سجاد مسجد نظيف'],
+ yard: ['photo-1718152421680-d1580e843cc9', 'غسيل أرضيات بالضغط العالي'],
+ bird: ['photo-1602665523799-dfb496d5452e', 'حمام على سطح مبنى'],
+};
+window.photoImg = (k, w) => { const p = window.PHOTOS[k]; if (!p) return ''; const u = s => 'https://images.unsplash.com/' + p[0] + '?auto=format&fit=crop&w=' + s + '&h=' + Math.round(s * .625) + '&q=70';
+ return '<img src="' + u(w || 640) + '" srcset="' + u(480) + ' 480w, ' + u(800) + ' 800w, ' + u(1200) + ' 1200w" sizes="(max-width:600px) 100vw, 400px" alt="' + p[1] + '" loading="lazy" decoding="async" width="' + (w || 640) + '" height="' + Math.round((w || 640) * .625) + '">'; };

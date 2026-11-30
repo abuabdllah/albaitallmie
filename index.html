@@ -85,7 +85,7 @@ nav{display:flex;gap:22px;margin-inline-start:auto;font-weight:500}nav a:hover{c
 .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;position:relative}
 .svc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(21,70,168,.14)}
 .svc .art{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--aqua) 18%,var(--soft)),var(--soft));display:grid;place-items:center;color:var(--blue2)}
-.svc .art svg{width:100%;height:100%;transition:transform .4s}.svc:hover .art svg{transform:scale(1.04)}
+.svc .art img,.svc .art svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.svc:hover .art img{transform:scale(1.05)}
 .svc .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .svc p{color:var(--mute);font-size:15px;flex:1}
 .svc a.more{color:var(--coral);font-weight:600;display:inline-flex;min-height:44px;align-items:center}
@@ -379,7 +379,7 @@ const services = [
 ];
 document.getElementById('svcs').innerHTML = services.map(([k,t,d,b,c], i) =>
  '<article class="svc">' + (b ? '<span class="badge ' + c + '">' + b + '</span>' : '') +
- '<div class="art">' + (window.SCENES ? SCENES[k] : svg(k)) + '</div><div class="bd"><h3>' + t + '</h3><p>' + d + '</p>' +
+ '<div class="art">' + (window.photoImg ? photoImg(k) : svg(k)) + '</div><div class="bd"><h3>' + t + '</h3><p>' + d + '</p>' +
  '<a class="more" href="' + slugs[i] + '-jeddah">تفاصيل الخدمة ←</a></div></article>').join('');
 document.getElementById('fSvcs').innerHTML = services.map((s, i) => '<li><a href="' + slugs[i] + '-jeddah">' + s[1] + '</a></li>').join('');
 
